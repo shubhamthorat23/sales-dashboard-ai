@@ -15,6 +15,10 @@ st.set_page_config(page_title="Sales Dashboard", layout="wide")
 
 st.title("📊 Professional Sales Dashboard")
 
+# 🔗 Live App Link (NEW ADD)
+LIVE_URL = "https://lnkd.in/dqEjeGJb"
+st.link_button("🚀 Open Live Dashboard", LIVE_URL)
+
 uploaded_file = st.file_uploader("Upload CSV", type=["csv"])
 
 if uploaded_file:
@@ -54,7 +58,7 @@ if uploaded_file:
         top_product = df.groupby("Product")["Sales"].sum().idxmax()
         st.success(f"Top Product: {top_product}")
 
-    # 🤖 AI Insights (basic Gemini use)
+    # 🤖 AI Insights
     st.subheader("🤖 AI Insights")
 
     if st.button("Generate AI Insights"):
